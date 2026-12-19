@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.log*
+*.jsonl
+.env
+.bluefender/
+*.sqlite3*
+*.db
+.env.*
+*.pem
+*.key

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Fender · Security operations</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="brand"><svg width="34" height="38" viewBox="0 0 36 40"><path fill="#478aff" d="M18 1 34 7v12Q33 31 18 39 3 31 2 19V7Z"/><path fill="#102046" d="m18 6 11 4v8q0 9-11 15Z"/><path fill="white" d="m8 13 10-4 8 3-13 5v3l9-3v4l-9 4v3l-5-6Z"/></svg>Blue Fender</div>
+<nav><button data-page="overview" class="chosen"><i data-i="grid"></i>Overview</button><button data-page="incidents"><i data-i="pulse"></i>Incidents</button><button data-page="campaigns"><i data-i="network"></i>Campaigns</button><button data-page="lab"><i data-i="lab"></i>Policy lab</button></nav>
+<div class="right"><span id="env"></span><span id="clock"></span></div></header>
+<main>
+<div class="title"><h1 id="heading">Security overview</h1><span id="live" class="badge">Connecting</span>
+<div class="right"><select id="span" aria-label="Time range"><option value="300">Last 5 minutes</option><option value="900" selected>Last 15 minutes</option><option value="3600">Last hour</option></select><button id="pause">Pause</button></div></div>
+<div id="notice" role="status"></div>
+<section id="overview">
+<article id="topology">
+<div class="row maphead"><h2><i data-i="network"></i>Defense topology</h2><div class="right"><button id="expand" aria-pressed="false">Expand</button><button id="drill" hidden>Run ARTEX drill</button></div></div>
+<div id="profiles" aria-label="Framework profiles"></div><div id="map" role="group" aria-label="Incident topology. Select a node for details."></div>
+<div class="mapfoot"><span id="mapstatus"></span><span id="mapkey">Select a node to inspect</span></div>
+<div id="exercise" hidden><div id="stages"></div></div>
+</article>
+<div id="metrics"></div>
+<div class="split">
+<article class="chart"><div class="row"><h2>Traffic activity</h2><div class="right legend"><span>Requests</span><span>Rejected</span><span>Blocked</span></div></div>
+<div id="graph"></div><div id="tip" hidden></div></article>
+<article class="analyst"><div class="row"><h2><i data-i="spark"></i>AI analyst</h2><small id="model"></small></div>
+<div id="wave"></div><div id="insight"></div></article></div>
+</section>
+<article id="feed"><div class="row"><h2 id="stream">Live incidents</h2><div class="right"><input id="search" placeholder="Search incidents" aria-label="Search incidents" hidden><select id="filter" aria-label="Response filter"><option value="">All responses</option><option value="cooldown">Cooldown</option><option value="deny">Denied</option><option value="would_deny">Would deny</option><option value="recovered">Recovered</option><option value="review">Review</option><option value="challenge">Step-up</option><option value="would_cooldown">Simulated hold</option></select><button id="all">View all →</button></div></div><div class="overflow" id="events"></div></article>
+<article id="campaigns" hidden><h2>Source history · 30 days</h2><p>Related signals grouped by pseudonymous source. Shared networks can represent multiple users.</p><div class="overflow" id="groups"></div></article>
+<section id="lab" hidden><article><h2>Replay a policy</h2><p>Compare two policies on the most recent 10,000 captured responses from the past 24 hours. Changes here never affect live traffic.</p><label for="limit">Rejected responses required for a burst</label> <input type="number" required id="limit" value="16" min="8" max="30"><button class="primary" id="run">Run replay</button><div id="results"></div></article></section>
+<footer id="foot"></footer></main>
+<dialog id="detail"><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
+<dialog id="login"><h2>Connect to Blue Fender</h2><p>Enter the local console token.</p><input id="token" type="password" aria-label="Console token"><button id="connect" class="primary">Connect</button></dialog>
+</body></html>

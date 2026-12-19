@@ -1,0 +1,19 @@
+{
+	order coraza_waf first
+}
+
+{$BF_DOMAIN} {
+	coraza_waf {
+		directives `
+            SecRuleEngine DetectionOnly
+            SecRequestBodyAccess On
+            SecRequestBodyLimit 1048576
+            SecRequestBodyNoFilesLimit 1048576
+            SecRequestBodyLimitAction Reject
+            SecResponseBodyAccess Off
+            SecAuditEngine Off
+            SecRule QUERY_STRING "@gt 8192" "id:10001,phase:1,t:none,t:length,deny,status:414,log,msg:'Query length exceeded'"
+        `
+	}
+	reverse_proxy 127.0.0.1:8000
+}

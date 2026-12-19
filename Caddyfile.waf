@@ -1,0 +1,21 @@
+{
+	order coraza_waf first
+}
+
+{$BF_DOMAIN} {
+	coraza_waf {
+		load_owasp_crs
+		directives `
+            Include @coraza.conf-recommended
+            Include @crs-setup.conf.example
+            Include @owasp_crs/*.conf
+            SecRuleEngine DetectionOnly
+            SecRequestBodyAccess On
+            SecResponseBodyAccess Off
+            SecAuditEngine Off
+        `
+	}
+	reverse_proxy 127.0.0.1:8000 {
+		header_up X-Forwarded-For {remote_host}
+	}
+}

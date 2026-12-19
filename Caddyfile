@@ -1,0 +1,6 @@
+# Set BF_DOMAIN to the public application hostname. Keep the console private.
+{$BF_DOMAIN} {
+    reverse_proxy 127.0.0.1:8000 {
+        header_up X-Forwarded-For {remote_host}
+    }
+}

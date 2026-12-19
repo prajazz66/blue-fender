@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="248" viewBox="0 0 1200 248" role="img" aria-labelledby="title">
+<title id="title">Blue Fender — HTTP defense for Python ASGI applications</title>
+<defs>
+ <linearGradient id="bg"><stop stop-color="#111f3e"/><stop offset="1" stop-color="#080e1b"/></linearGradient>
+ <linearGradient id="shield" x2=".65" y2="1"><stop stop-color="#68dfff"/><stop offset=".5" stop-color="#347fff"/><stop offset="1" stop-color="#193fcf"/></linearGradient>
+ <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#879ed1" opacity=".19"/></pattern>
+</defs>
+<rect width="1200" height="248" rx="18" fill="url(#bg)"/>
+<rect width="1200" height="248" rx="18" fill="url(#grid)"/>
+<g transform="translate(135 124)">
+ <circle r="92" fill="#0f244d" stroke="#285eae"/><circle r="82" fill="#122e63" stroke="#76c5ff" stroke-width="2" stroke-dasharray="24 5 2 5"/>
+ <g transform="scale(1.8)"><path fill="url(#shield)" stroke="#a5ecff" d="M0-34 31-23 29 4Q26 23 0 36-26 23-29 4L-31-23Z"/>
+ <path fill="#15367f" d="M0-27 24-18 22 4Q18 19 0 28Z"/>
+ <path fill="#f2fcff" d="M-17-12 1-20 17-14-7-4V1L10-6V2L-7 10V17L-17 7Z"/></g>
+</g>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="270" y="76" font-size="17" letter-spacing="4" font-weight="bold" fill="#70c7ff">SECURITY OPERATIONS</text>
+<text x="265" y="148" font-size="77" letter-spacing="-3" font-weight="bold" fill="#f5f9ff">Blue Fender</text>
+<text x="270" y="191" font-size="24" fill="#b2cbea">HTTP defense for Python ASGI applications</text>
+</g>
+<g fill="none" stroke-width="3">
+<path stroke="#ff637b" d="M835 65H897L955 123H982"/>
+<path stroke="#ac92ff" d="M835 183H897L955 125H982"/>
+<path stroke="#44dfb5" d="M1026 124H1130"/>
+<circle cx="1004" cy="124" r="22" fill="#123779" stroke="#579eff"/>
+<path d="m994 124 7 7 13-15" stroke="#fff"/>
+<circle cx="835" cy="65" r="9" fill="#492236" stroke="#ff637b"/>
+<circle cx="835" cy="183" r="9" fill="#372452" stroke="#ac92ff"/>
+<circle cx="1130" cy="124" r="10" fill="#124443" stroke="#44dfb5"/>
+</g></svg>
